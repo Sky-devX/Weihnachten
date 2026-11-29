@@ -4,7 +4,26 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>if (window.self !== window.top) document.documentElement.classList.add('embedded');if (new URLSearchParams(location.search).has('vollbild')) document.documentElement.classList.add('full-wishes');</script><style>.embedded .opening,.full-wishes .opening{display:none!important}.embedded .topbar{height:65px}.embedded .hero{min-height:0;padding-top:45px}.embedded .list-section{padding-top:55px}.embedded,.embedded body{scrollbar-width:none;-ms-overflow-style:none}.embedded::-webkit-scrollbar,.embedded body::-webkit-scrollbar{display:none;width:0;height:0}</style>
   <meta name="theme-color" content="#102b27"><meta name="description" content="Eine kleine Sammlung großer und kleiner Weihnachtswünsche.">
   <title>Meine Weihnachtswünsche</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film.css"><link rel="stylesheet" href="wunsch-details.css">
-  <script defer src="inhalte.js"></script><script defer src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const inhalte = document.createElement('script');
+      inhalte.src = 'inhalte.js?aktualisiert=' + Date.now();
+      function fehler() {
+        const hinweis = document.querySelector('#empty');
+        hinweis.hidden = false;
+        hinweis.textContent = 'Die Wünsche konnten nicht geladen werden. Bitte prüfe die Datei inhalte.js auf Schreibfehler und lade die Seite erneut.';
+      }
+      inhalte.onload = function () {
+        if (!window.WUNSCHLISTE || !Array.isArray(window.WUNSCHLISTE.wuensche)) { fehler(); return; }
+        const app = document.createElement('script');
+        app.src = 'app.js';
+        app.onerror = fehler;
+        document.body.append(app);
+      };
+      inhalte.onerror = fehler;
+      document.body.append(inhalte);
+    });
+  </script>
 </head>
 <body>
   <div class="opening" aria-hidden="true"><div class="film-moon"></div><div class="film-stars">✦ · ✧ · ✦ · ✧ · ✦</div><div class="film-snow"><i>❅</i><i>•</i><i>❄</i><i>•</i><i>❅</i><i>•</i><i>❄</i><i>•</i><i>❅</i><i>•</i><i>❄</i><i>•</i></div><div class="film-sleigh"><div class="film-sleigh-bob">🦌 🛷<span>✦ ✧ ✦</span></div></div><div class="film-village"><div class="film-house house-one"><i></i><b></b></div><div class="film-tree">▲<br>▲<br>▲</div><div class="film-house house-two"><i></i><b></b></div><div class="film-tree small-tree">▲<br>▲<br>▲</div><div class="snowman snowman-one"><i class="snowman-base"></i><i class="snowman-middle"></i><i class="snowman-head"><b></b></i><i class="snowman-hat"></i><i class="snowman-scarf"></i></div><div class="snowman snowman-two"><i class="snowman-base"></i><i class="snowman-middle"></i><i class="snowman-head"><b></b></i><i class="snowman-hat"></i><i class="snowman-scarf"></i></div><div class="film-hill"></div></div><div class="opening-inner"><span class="opening-label">EIN KLEINER MOMENT VOLLER</span><span class="opening-title">Weihnachtszauber<span>.</span></span><span class="opening-line"></span></div></div>
@@ -16,3 +35,4 @@
     <section class="closing"><span>✳</span><div><p class="eyebrow">DAS SCHÖNSTE GESCHENK</p><h2>ist gemeinsame Zeit.</h2><p>Ich wünsche dir eine wundervolle Weihnachtszeit voller kleiner magischer Momente.</p></div><span>✳</span></section>
   </main><footer><a class="brand" href="#start"><span>✳</span> WUNSCHZETTEL</a><p>Mit Vorfreude gemacht. Frohe Weihnachten! ✨</p><button id="snow-toggle" type="button" aria-pressed="true">❄ Schnee an</button></footer>
 </body></html>
+

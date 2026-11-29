@@ -13,7 +13,7 @@ window.HANDY_INHALTE = {
   ],
   // Wartezeit in Sekunden seit der vorherigen Nachricht.
   abschluss: [
-    { text: 'ich hab mal gehört, dass man alles raufschreiben kann was einem einfällt, und das hab ich auch gemacht deswegen bitte erschrek dich nicht, es sind nur Sachen die mir als erstes eingefallen sind. Ich freu mich auch über Gewand oder kleine Lego sets.😊🤩', wartezeit: 6 },
+    { text: 'ich hab mal gehört, dass man alles raufschreiben kann was einem einfällt, und das hab ich auch gemacht deswegen bitte erschrek dich nicht, es sind nur Sachen die mir als erstes eingefallen sind. Ich freu mich auch über Gewand oder kleine Lego sets.😊🤩', wartezeit: 3 },
     { text: 'ps Unterhosen wären toll😁', wartezeit: 20 },
     { text: 'Hab euch Lieb❤️ Frohe Weihnachten und eine schöne Adventzeit🎄❤️😘', wartezeit: 6 }
   ]
